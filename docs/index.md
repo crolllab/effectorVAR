@@ -76,26 +76,32 @@ Please cite the underlying tools if you use them through this pipeline.
 
 | Tool | Version | Role | Reference |
 |------|---------|------|-----------|
-| [entrez-direct](https://www.ncbi.nlm.nih.gov/books/NBK179288/) | 24.0 | NCBI SRA accession resolution | NCBI |
+| [entrez-direct](https://www.ncbi.nlm.nih.gov/books/NBK179288/) | 26.0 | NCBI SRA accession resolution | NCBI |
 | [sra-tools](https://github.com/ncbi/sra-tools) | 3.2.1 | NCBI SRA data download (fallback to ENA) | NCBI |
-| [fastp](https://github.com/OpenGene/fastp) | 1.3.1 | Adapter trimming, read QC | Chen et al. 2018, *Bioinformatics* [doi:10.1093/bioinformatics/bty560](https://doi.org/10.1093/bioinformatics/bty560) |
-| [SPAdes](https://github.com/ablab/spades) | 4.2.0 | De novo assembly | Prjibelski et al. 2020, *Curr. Protoc. Bioinformatics* [doi:10.1002/cpbi.102](https://doi.org/10.1002/cpbi.102) |
+| [fastp](https://github.com/OpenGene/fastp) | 1.4.0 | Adapter trimming, read QC | Chen et al. 2018, *Bioinformatics* [doi:10.1093/bioinformatics/bty560](https://doi.org/10.1093/bioinformatics/bty560) |
+| [SPAdes](https://github.com/ablab/spades) | 4.3.0 | De novo assembly | Prjibelski et al. 2020, *Curr. Protoc. Bioinformatics* [doi:10.1002/cpbi.102](https://doi.org/10.1002/cpbi.102) |
 | [QUAST](https://github.com/ablab/quast) | 5.3.0 | Assembly QC | Gurevich et al. 2013, *Bioinformatics* [doi:10.1093/bioinformatics/btt086](https://doi.org/10.1093/bioinformatics/btt086) |
-| [BUSCO](https://busco.ezlab.org/) | 6.0.0 | Genome completeness, single-copy genes for the species tree | Manni et al. 2021, *Mol. Biol. Evol.* [doi:10.1093/molbev/msab199](https://doi.org/10.1093/molbev/msab199) |
+| [BUSCO](https://busco.ezlab.org/) | 6.1.0 | Genome completeness, single-copy genes for the species tree | Manni et al. 2021, *Mol. Biol. Evol.* [doi:10.1093/molbev/msab199](https://doi.org/10.1093/molbev/msab199) |
 | [BLAST+](https://blast.ncbi.nlm.nih.gov/) | 2.17.0 | Query, paralog and reference locus search | Camacho et al. 2009, *BMC Bioinformatics* [doi:10.1186/1471-2105-10-421](https://doi.org/10.1186/1471-2105-10-421) |
 | [Exonerate](https://github.com/nathanweeks/exonerate) | 2.4.0 | Spliced alignment, CDS and protein | Slater & Birney 2005, *BMC Bioinformatics* [doi:10.1186/1471-2105-6-31](https://doi.org/10.1186/1471-2105-6-31) |
 | [MAFFT](https://mafft.cbrc.jp/alignment/software/) | 7.525 | Multiple sequence alignment | Katoh & Standley 2013, *Mol. Biol. Evol.* [doi:10.1093/molbev/mst010](https://doi.org/10.1093/molbev/mst010) |
-| [IQ-TREE](https://iqtree.github.io/) | 3.1.2 | Per-query, isoform and (optionally) BUSCO trees | Minh et al. 2020, *Mol. Biol. Evol.* [doi:10.1093/molbev/msaa015](https://doi.org/10.1093/molbev/msaa015) |
-| [RAxML-NG](https://github.com/amkozlov/raxml-ng) | 2.0.2 | BUSCO species tree | Kozlov et al. 2019, *Bioinformatics* [doi:10.1093/bioinformatics/btz305](https://doi.org/10.1093/bioinformatics/btz305) |
+| [IQ-TREE](https://iqtree.github.io/) | 3.1.4 | Per-query, isoform and (optionally) BUSCO trees | Minh et al. 2020, *Mol. Biol. Evol.* [doi:10.1093/molbev/msaa015](https://doi.org/10.1093/molbev/msaa015) |
+| [RAxML-NG](https://github.com/amkozlov/raxml-ng) | 2.0.4 | BUSCO species tree | Kozlov et al. 2019, *Bioinformatics* [doi:10.1093/bioinformatics/btz305](https://doi.org/10.1093/bioinformatics/btz305) |
 | [ape](https://emmanuelparadis.github.io/) (R) | ggtree 4.0.4 image | Isoform tree plots | Paradis & Schliep 2019, *Bioinformatics* [doi:10.1093/bioinformatics/bty633](https://doi.org/10.1093/bioinformatics/bty633) |
 | [RepeatMasker](https://www.repeatmasker.org/) | 4.2.3 | TE annotation | Smit, Hubley & Green, RepeatMasker Open-4.0 |
 | [bwa-mem2](https://github.com/bwa-mem2/bwa-mem2) | 2.3 | Reference read mapping | Vasimuddin et al. 2019, *IPDPS* [doi:10.1109/IPDPS.2019.00041](https://doi.org/10.1109/IPDPS.2019.00041) |
-| [SAMtools](https://www.htslib.org/) | 1.23.1 | BAM sorting, depth, sequence extraction | Danecek et al. 2021, *GigaScience* [doi:10.1093/gigascience/giab008](https://doi.org/10.1093/gigascience/giab008) |
-| [R / tidyverse](https://www.tidyverse.org/) | 4.4.3 | fastp and mapping summary tables | R Core Team; Wickham et al. 2019, *JOSS* [doi:10.21105/joss.01686](https://doi.org/10.21105/joss.01686) |
+| [SAMtools](https://www.htslib.org/) | 1.25 | BAM sorting, depth, sequence extraction | Danecek et al. 2021, *GigaScience* [doi:10.1093/gigascience/giab008](https://doi.org/10.1093/gigascience/giab008) |
+| [R / tidyverse](https://www.tidyverse.org/) | 4.6.2 | fastp and mapping summary tables | R Core Team; Wickham et al. 2019, *JOSS* [doi:10.21105/joss.01686](https://doi.org/10.21105/joss.01686) |
 
 ---
 
 ## Release notes
+
+### v1.0.4 *(November 2026)*
+
+- BUSCO uses the MetaEuk gene predictor by default for eukaryote lineages (new option `--busco_predictor`); it needs far less memory than miniprot on large assemblies. Prokaryote lineages keep prodigal.
+- Updated containers (SPAdes 4.3.0, SAMtools 1.25, BUSCO 6.1.0, IQ-TREE 3.1.4, RAxML-NG 2.0.4, fastp 1.4.0 and others); results on the example data are unchanged.
+- Fixes: RAxML-NG no longer aborts with "CPU core oversubscription", the RAxML-NG BUSCO tree with 3 samples is skipped cleanly, the BUSCO summary fills the Lineage column, and NCBI downloads delivered as SRA Lite are converted.
 
 ### v1.0.3 *(November 2026)*
 
@@ -146,7 +152,7 @@ Questions, bug reports and feature requests are welcome on the [GitHub Issues](h
 
 If you use effectorVAR in your research, please cite:
 
-> Croll, D. (2026). _effectorVAR_ - a Nextflow pipeline to track effector gene variation across genome panels (v1.0.3). Zenodo. [https://doi.org/10.5281/zenodo.23764357](https://doi.org/10.5281/zenodo.23764357)
+> Croll, D. (2026). _effectorVAR_ - a Nextflow pipeline to track effector gene variation across genome panels (v1.0.4). Zenodo. [https://doi.org/10.5281/zenodo.23764357](https://doi.org/10.5281/zenodo.23764357)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23764357.svg)](https://doi.org/10.5281/zenodo.23764357)
 

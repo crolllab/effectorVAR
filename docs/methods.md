@@ -10,9 +10,9 @@ This page describes what each step of the pipeline does. The options that contro
 
 **Trimming and assembly.** Reads are trimmed with `fastp` (default settings) and assembled per sample with `SPAdes --isolate`.
 
-**Assembly QC.** QUAST reports contiguity metrics. BUSCO v6 (genome mode, miniprot) scores completeness against the chosen lineage.
+**Assembly QC.** QUAST reports contiguity metrics. BUSCO v6 (genome mode, MetaEuk gene predictor by default, `--busco_predictor`) scores completeness against the chosen lineage.
 
-**BUSCO species tree.** The single-copy BUSCO proteins found in at least 2 samples are subsampled (`--busco_subsample`), aligned per gene with MAFFT and concatenated into a partitioned supermatrix. RAxML-NG uses an LG+G model per gene and 200 bootstraps. IQ-TREE selects a model per partition (`-m MFP`) with 1000 ultrafast bootstraps. Bootstrapping needs at least 4 taxa (4 unique sequences for IQ-TREE).
+**BUSCO species tree.** The single-copy BUSCO proteins found in at least 2 samples are subsampled (`--busco_subsample`), aligned per gene with MAFFT and concatenated into a partitioned supermatrix. RAxML-NG uses an LG+G model per gene and 200 bootstraps. IQ-TREE selects a model per partition (`-m MFP`) with 1000 ultrafast bootstraps. RAxML-NG needs at least 4 samples; IQ-TREE builds a tree from 3 and bootstraps from 4 unique sequences.
 
 ---
 

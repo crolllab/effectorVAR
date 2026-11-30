@@ -116,6 +116,10 @@ workflow denovo_query {
         }
     }
 
+    if (params.busco_lineage && !(params.busco_predictor in ['metaeuk', 'miniprot'])) {
+        exit 1, "ERROR: --busco_predictor must be 'metaeuk' (default) or 'miniprot'. Got: '${params.busco_predictor}'."
+    }
+
     if (params.phylo_tree && !(params.busco_tree in ['raxml-ng', 'iqtree'])) {
         exit 1, "ERROR: --busco_tree must be 'raxml-ng' (default) or 'iqtree'. Got: '${params.busco_tree}'."
     }

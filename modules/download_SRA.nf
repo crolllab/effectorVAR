@@ -117,7 +117,9 @@ EOF
             # costs far more than it saves. prefetch only writes the final
             # .sra name once the transfer completes, so a partial download is
             # never picked up here.
-            sra_file=\$(find ncbi_download -type f -name "${srr}.sra" 2>/dev/null | head -n 1)
+            # Runs that NCBI only serves in the SRA Lite format (no full base
+            # qualities) arrive as ${srr}.sralite instead; fasterq-dump reads both.
+            sra_file=\$(find ncbi_download -type f \\( -name "${srr}.sra" -o -name "${srr}.sralite" \\) 2>/dev/null | head -n 1)
             if [ -n "\$sra_file" ]; then
                 echo "Reusing .sra fetched on an earlier attempt: \$sra_file"
             else
@@ -128,7 +130,7 @@ EOF
                 # so gate on file presence rather than prefetch exit status alone.
                 timeout \$prefetch_timeout prefetch $srr --output-directory ncbi_download --max-size 100G > prefetch_${srr}.log 2>&1 || true
                 cat prefetch_${srr}.log
-                sra_file=\$(find ncbi_download -type f -name "${srr}.sra" 2>/dev/null | head -n 1)
+                sra_file=\$(find ncbi_download -type f \\( -name "${srr}.sra" -o -name "${srr}.sralite" \\) 2>/dev/null | head -n 1)
 
                 # A 404 / unresolvable accession is permanent. Fail fast with a
                 # dedicated exit code so errorStrategy skips the retry ladder.
@@ -305,13 +307,13 @@ EOF
             mkdir -p fasterq_tmp
 
             # Reuse a .sra left behind by an earlier attempt (see PE process).
-            sra_file=\$(find ncbi_download -type f -name "${srr}.sra" 2>/dev/null | head -n 1)
+            sra_file=\$(find ncbi_download -type f \\( -name "${srr}.sra" -o -name "${srr}.sralite" \\) 2>/dev/null | head -n 1)
             if [ -n "\$sra_file" ]; then
                 echo "Reusing .sra fetched on an earlier attempt: \$sra_file"
             else
                 timeout \$prefetch_timeout prefetch $srr --output-directory ncbi_download --max-size 100G > prefetch_${srr}.log 2>&1 || true
                 cat prefetch_${srr}.log
-                sra_file=\$(find ncbi_download -type f -name "${srr}.sra" 2>/dev/null | head -n 1)
+                sra_file=\$(find ncbi_download -type f \\( -name "${srr}.sra" -o -name "${srr}.sralite" \\) 2>/dev/null | head -n 1)
 
                 # A 404 / unresolvable accession is permanent. Fail fast with a
                 # dedicated exit code so errorStrategy skips the retry ladder.

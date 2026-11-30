@@ -19,8 +19,9 @@ process RaxmlNgPhylogeny {
     set -euo pipefail
 
     n_taxa=\$(grep -c '^>' ${supermatrix})
-    if [ "\$n_taxa" -lt 3 ]; then
-        echo "Insufficient taxa (\$n_taxa) for phylogeny inference — need at least 3" > busco_phylogeny.log
+    # RAxML-NG refuses alignments with fewer than 4 sequences
+    if [ "\$n_taxa" -lt 4 ]; then
+        echo "Insufficient taxa (\$n_taxa) for RAxML-NG — need at least 4 (use --busco_tree iqtree for 3)" > busco_phylogeny.log
         exit 0
     fi
 
@@ -28,19 +29,17 @@ process RaxmlNgPhylogeny {
     awk '/charset/{gsub(/[;]/,""); split(\$0,a," = "); locus=a[1]; sub(/^ +charset +/,"",locus); print "LG+G, " locus " = " a[2]}' \\
         ${partitions} > partitions.raxml
 
-    if [ "\$n_taxa" -ge 4 ]; then
-        BS_ARG="--bs-trees 200"
-    else
-        BS_ARG=""
-    fi
-
+    # --threads auto{N}: Slurm CPUs are often hyperthreads (16 CPUs = 8 physical
+    # cores). With a fixed --threads N above the physical core count, RAxML-NG
+    # 2.0.4 can abort with 'CPU core oversubscription detected' on a busy node;
+    # auto{N} lets it choose up to N threads without that check.
     raxml-ng \\
         --all \\
         --msa ${supermatrix} \\
         --model partitions.raxml \\
-        \$BS_ARG \\
+        --bs-trees 200 \\
         --tree pars{10} \\
-        --threads ${task.cpus} \\
+        --threads 'auto{${task.cpus}}' \\
         --prefix busco_phylogeny \\
         --redo
     """

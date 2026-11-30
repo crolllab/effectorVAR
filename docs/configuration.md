@@ -139,6 +139,7 @@ Inside the pipeline, and in all outputs, characters outside `[A-Za-z0-9._-]` are
 | `--skip_quast` | flag | off | Skip QUAST. |
 | `--busco_lineage` | `string` | — | Run BUSCO with this OrthoDB lineage, e.g. `bacteria_odb10`, `fungi_odb10`, `ascomycota_odb10`, `dothideomycetes_odb10` ([all lineages](https://busco-data.ezlab.org/v5/data/lineages/)). Choose the most specific lineage for your organism. |
 | `--busco_db_path` | `path` | — | With `--busco_lineage`: folder with pre-downloaded lineages (`busco --download <lineage> --download_path <folder>`); BUSCO then runs offline. Without it, the lineage is downloaded once into `<outdir>/busco_db_cache/`. |
+| `--busco_predictor` | `string` | `metaeuk` | With `--busco_lineage`: BUSCO gene predictor for eukaryote lineages, `metaeuk` or `miniprot` (the BUSCO 6 default). Miniprot can need over 100 GB of memory on large, fragmented assemblies (about 170 GB on a 230 Mb rust assembly, against 14 GB for MetaEuk). Prokaryote lineages always use prodigal: the option is not passed to BUSCO for them. |
 | `--keep_full_busco` | flag | off | With `--busco_lineage`: keep the complete BUSCO output folders in `4_busco/`, including the single-copy sequences. By default only the short summaries are kept. |
 
 ---

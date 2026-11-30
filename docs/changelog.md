@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.4 — 2026-11-30
+
+### Changed
+
+- **BUSCO uses MetaEuk.** The new option `--busco_predictor` sets the BUSCO gene predictor for eukaryote lineages: `metaeuk` (default) or `miniprot`, which BUSCO 6 used before. On a 230 Mb rust assembly miniprot needed about 170 GB of memory and MetaEuk 14 GB, at similar completeness (82.0 % and 80.3 %). BUSCO tasks now start at 16 GB. Prokaryote lineages are not affected: they keep prodigal, because the option is passed to BUSCO only for eukaryote lineages (BUSCO 6 would otherwise run miniprot on a prokaryote lineage given `--miniprot`).
+- **Updated containers:** SPAdes 4.3.0 (one image for assembly and the Python steps), SAMtools 1.25, BUSCO 6.1.0, IQ-TREE 3.1.4, RAxML-NG 2.0.4, fastp 1.4.0, seqkit 2.14.0, entrez-direct 26.0, a newer BLAST 2.17.0 build and R 4.6.2 (rocker/tidyverse). On the example data, assemblies, BUSCO scores, BLAST, Exonerate, paralog and locus coverage tables are unchanged. sra-tools stays at 3.2.1 and RepeatMasker at 4.2.3, because their newer images do not work.
+
+### Fixed
+
+- **RAxML-NG 2.0.4 could abort with "CPU core oversubscription detected".** On nodes where Slurm CPUs are hyperthreads, `--threads N` asks for more threads than physical cores, and on a busy node RAxML-NG 2.0.4 stops. It now runs with `--threads auto{N}`.
+- **RAxML-NG BUSCO tree with 3 samples** failed 7 times and was then skipped, because RAxML-NG needs at least 4 sequences. With fewer than 4 samples the step now writes a note and exits; `--busco_tree iqtree` builds a tree from 3.
+- **Empty Lineage column in `busco_summary_metrics.tsv`.** The lineage is now read from BUSCO 6 summaries.
+- **NCBI download fallback missed SRA Lite runs.** When `prefetch` delivers `<SRR>.sralite` instead of `<SRR>.sra`, the file is now found and converted.
+
 ## v1.0.3 — 2026-11-24
 
 ### Changed

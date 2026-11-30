@@ -75,19 +75,31 @@ process BUSCO {
     # filenames through bash eval, which breaks on parentheses and other special characters.
     cp ${scaffolds} "${safe_id}_input.fasta"
 
+    # The gene predictor (--busco_predictor) only applies to eukaryote lineages.
+    # BUSCO 6 ignores --metaeuk for a prokaryote lineage but obeys --miniprot,
+    # which then replaces prodigal and lowers completeness, so the flag is
+    # passed for eukaryote lineages only (domain= in the lineage's dataset.cfg).
+    domain=\$(awk -F= '\$1 == "domain" { print \$2 }' "\$lineage_dir/dataset.cfg" 2>/dev/null || true)
+    predictor_arg=""
+    if [ "\$domain" = "eukaryota" ]; then
+        predictor_arg="--${params.busco_predictor}"
+    fi
+    echo "BUSCO lineage domain: \${domain:-unknown}; gene predictor: \${predictor_arg:-BUSCO default (prodigal for prokaryotes)}"
+
     busco \\
         -m genome \\
         -i "${safe_id}_input.fasta" \\
         -l ${params.busco_lineage} \\
         -o "${safe_id}_busco" \\
         -c ${task.cpus} \\
-        --offline --download_path ${db_dir}
+        --offline --download_path ${db_dir} \\
+        \$predictor_arg
 
     cp "${safe_id}_busco"/short_summary.*.txt .
 
     # Extract single-copy BUSCO protein sequences for gene phylogenomics (--phylo_tree).
-    # BUSCO v6 uses miniprot (default), which writes .faa protein sequences in
-    # single_copy_busco_sequences/ — no nucleotide .fna files are produced.
+    # The .faa protein sequences in single_copy_busco_sequences/ are used (MetaEuk
+    # also writes .fna, miniprot does not; prokaryote lineages use prodigal).
     mkdir -p "${safe_id}_scogs"
     for faa in "${safe_id}_busco"/run_*/busco_sequences/single_copy_busco_sequences/*.faa; do
         [ -f "\$faa" ] || continue
@@ -112,6 +124,7 @@ process BUSCO {
         find "${safe_id}_busco" -type d \
             \\( -name hmmer_output \
                -o -name miniprot_output \
+               -o -name metaeuk_output \
                -o -name busco_sequences \
                -o -name tmp \
                -o -name .bbtools_output \\) \
@@ -160,7 +173,8 @@ process SummarizeBuscoMetrics {
             for line in fh:
                 line = line.strip()
 
-                lm = re.search(r'Lineage dataset:\\s+(\\S+)', line)
+                # BUSCO 6 writes '# The lineage dataset is: <name> (...)'
+                lm = re.search(r'lineage dataset(?: is)?:\\s+(\\S+)', line, re.IGNORECASE)
                 if lm:
                     data['Lineage'] = lm.group(1)
 

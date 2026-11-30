@@ -27,7 +27,7 @@ Resources are set per process in `nextflow.config`, matched to what each tool us
 | SPAdes | profile | 16 GB, doubled per attempt | 7 d |
 | fastp trimming | 8 | 2 GB, × attempt | 1 d |
 | QUAST | 1 | 1 GB | 1 d |
-| BUSCO | 8 | 8 GB, × attempt | 2 d |
+| BUSCO | 8 | 16 GB, × attempt | 2 d |
 | BLAST (query, paralogs) | 1 | 4 GB | 1 d |
 | BLAST (reference locus, `--locus_coverage`) | 1 | 4 GB, × attempt | 4 h |
 | Exonerate | 1 | 4 GB | 1 d |

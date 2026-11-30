@@ -16,6 +16,7 @@ params.min_align_prop = 0.8     // Per-query trees: leave out sequences covering
 params.skip_quast = false      // Set to true to skip QUAST assembly QC
 params.busco_lineage = ""      // BUSCO lineage (e.g. dothideomycetes_odb10). If empty, BUSCO is skipped.
 params.busco_db_path = ""      // Optional: path to pre-downloaded BUSCO databases (enables offline mode)
+params.busco_predictor = 'metaeuk' // BUSCO gene predictor for eukaryote lineages: 'metaeuk' (default) or 'miniprot'
 params.keep_full_busco = false // Optional: keep full BUSCO output directories (default: prune temporary BUSCO files)
 params.reference_genome = ""   // Optional: reference genome FASTA for BWA-mem2 mapping (triggers bwa_mapping module)
 params.repeat_library   = ""   // Optional: TE consensus library FASTA for RepeatMasker (triggers repeatmasker module)
@@ -61,6 +62,7 @@ workflow {
      padding        : ${params.padding} bp
      sample map     : ${params.SRR_sample_map ?: 'none'}
      busco lineage  : ${params.busco_lineage ?: 'skipped'}
+     busco predictor: ${params.busco_lineage ? params.busco_predictor : 'n/a'}
      keep full busco: ${params.keep_full_busco ? 'yes' : 'no (default compact outputs)'}
      reference      : ${params.reference_genome ?: 'none (bwa mapping skipped)'}
      repeat library : ${params.repeat_library ?: 'none (repeatmasker skipped)'}
