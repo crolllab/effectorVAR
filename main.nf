@@ -50,12 +50,14 @@ workflow {
 
     Steps:
      1. SRA resolve & download (optional)
-     2. De novo assembly (SPAdes)
+     2. Read trimming (fastp) and de novo assembly (SPAdes)
      3. Assembly QC (QUAST + BUSCO if --busco_lineage is set)
-     4. Sequence search: BLAST (always) + Exonerate CDS/protein (--search_tool exonerate)
+     4. Sequence search: BLAST (always) + Exonerate CDS/protein, CDS integrity and isoforms (--search_tool exonerate)
      5. Hit extraction & per-query FASTA
      6. Multiple sequence alignment (MAFFT) and per-query trees (IQ-TREE)
      7. Paralog check of the hits (--query_paralog)
+     8. BUSCO species tree with RAxML-NG or IQ-TREE (--phylo_tree)
+     9. Read coverage at the query locus (--reference_genome + --locus_coverage) and TEs next to each hit (--repeat_library)
    
    Configuration:
      outdir         : ${params.outdir}
