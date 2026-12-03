@@ -38,6 +38,15 @@ workflow {
    ==========================================
    ||             effectorVAR              ||
    ==========================================
+    v${workflow.manifest.version} | https://crolllab.github.io/effectorVAR/
+
+    Please cite:
+     Sampaio AM, Adjei B, Croll D (2026). effectorVAR: a pipeline for
+     tracking effector diversity and evolution across fungal genomes.
+     bioRxiv. https://doi.org/10.64898/2026.11.30.770197
+
+    Bug reports, questions and feature requests:
+     https://github.com/crolllab/effectorVAR/issues
 
     Steps:
      1. SRA resolve & download (optional)
