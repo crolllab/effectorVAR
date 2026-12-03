@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite the preprint below (preferred-citation). The software itself is archived on Zenodo."
 authors:
 - family-names: Croll
   given-names: Daniel
@@ -13,3 +13,22 @@ identifiers:
 - type: doi
   value: 10.5281/zenodo.23764357
   description: Zenodo DOI
+repository-code: https://github.com/crolllab/effectorVAR
+url: https://crolllab.github.io/effectorVAR/
+preferred-citation:
+  type: article
+  title: "effectorVAR: a pipeline for tracking effector diversity and evolution across fungal genomes"
+  authors:
+  - family-names: Sampaio
+    given-names: Ana Margarida
+    orcid: https://orcid.org/0000-0002-2008-8527
+  - family-names: Adjei
+    given-names: Benjamin
+    orcid: https://orcid.org/0009-0008-8722-1805
+  - family-names: Croll
+    given-names: Daniel
+    orcid: https://orcid.org/0000-0002-2072-380X
+  journal: bioRxiv
+  year: 2026
+  doi: 10.64898/2026.11.30.770197
+  url: https://doi.org/10.64898/2026.11.30.770197

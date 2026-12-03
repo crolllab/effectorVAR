@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **How to cite:** effectorVAR is described in a bioRxiv preprint ([doi:10.64898/2026.11.30.770197](https://doi.org/10.64898/2026.11.30.770197)), which is now the preferred citation in the documentation, the README and `CITATION.cff`.
+
 ## v1.0.4 — 2026-11-30
 
 ### Changed

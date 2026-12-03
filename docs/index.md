@@ -8,6 +8,7 @@ The pipeline is designed to run both on HPC clusters via SLURM or on single mach
 
 [Get started :octicons-rocket-16:](getting-started.md){ .md-button .md-button--primary }
 [View on GitHub :octicons-mark-github-16:](https://github.com/crolllab/effectorVAR){ .md-button }
+[![bioRxiv preprint](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.11.30.770197-b31b1b.svg)](https://doi.org/10.64898/2026.11.30.770197)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23764357.svg)](https://doi.org/10.5281/zenodo.23764357)
 
 ---
@@ -150,7 +151,13 @@ Questions, bug reports and feature requests are welcome on the [GitHub Issues](h
 
 ## How to cite
 
-If you use effectorVAR in your research, please cite:
+If you use effectorVAR in your research, please cite the preprint:
+
+> Sampaio, A. M., Adjei, B., & Croll, D. (2026). effectorVAR: a pipeline for tracking effector diversity and evolution across fungal genomes. *bioRxiv*. [https://doi.org/10.64898/2026.11.30.770197](https://doi.org/10.64898/2026.11.30.770197)
+
+[![bioRxiv preprint](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.11.30.770197-b31b1b.svg)](https://doi.org/10.64898/2026.11.30.770197)
+
+To refer to the exact version of the software you ran, you can also cite its Zenodo archive (the DOI below always resolves to the latest release; each release has its own version DOI on Zenodo):
 
 > Croll, D. (2026). _effectorVAR_ - a Nextflow pipeline to track effector gene variation across genome panels (v1.0.4). Zenodo. [https://doi.org/10.5281/zenodo.23764357](https://doi.org/10.5281/zenodo.23764357)
 

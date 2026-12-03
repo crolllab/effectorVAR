@@ -1,7 +1,7 @@
 # Release checklist
 
 1. **Bump version** in `CITATION.cff` (`version`, `date-released`) and `nextflow.config` (`manifest.version`).
-2. **Update docs** — turn `## Unreleased` in `docs/changelog.md` into `## vX.Y.Z — YYYY-MM-DD`, and add a short section to `docs/index.md` (Release notes; also bump the version in *How to cite*).
+2. **Update docs** — turn `## Unreleased` in `docs/changelog.md` into `## vX.Y.Z — YYYY-MM-DD`, and add a short section to `docs/index.md` (Release notes; also bump the version in the Zenodo reference under *How to cite*).
 3. **Commit & tag** on `dev-version`:
    ```bash
    git add <files>
@@ -31,6 +31,7 @@ Done for v1.0.0; kept for reference. Zenodo archival and a public documentation 
 2. **GitHub Pages** — *Settings → Pages → Build and deployment → Source*: **GitHub Actions**. The *Deploy docs* workflow (`.github/workflows/docs.yml`) then publishes `docs/` to <https://crolllab.github.io/effectorVAR/> on every push to `main` that touches `docs/` or `mkdocs.yml`; it can also be started by hand (*Actions → Deploy docs to GitHub Pages → Run workflow*).
 3. **Zenodo** — on <https://zenodo.org/account/settings/github/>, sync and switch on `crolllab/effectorVAR`. Metadata comes from `.zenodo.json`. Release archives leave out `docs/`, `.github/` and `mkdocs.yml` (`.gitattributes`).
 4. **DOI** — the concept DOI [10.5281/zenodo.23764357](https://doi.org/10.5281/zenodo.23764357) (all versions, resolves to the latest) is in `CITATION.cff` and `docs/index.md`; each release also gets its own version DOI on Zenodo.
+5. **Preprint** — the preferred citation is the bioRxiv preprint [10.64898/2026.11.30.770197](https://doi.org/10.64898/2026.11.30.770197): `preferred-citation` in `CITATION.cff` (shown by GitHub's *Cite this repository*), *How to cite* in `docs/index.md` and `README.md`. Update all three when the paper is published in a journal.
 
 ## Preview the docs locally
 
